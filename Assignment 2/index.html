@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment 2 - Manipulacija DOM elementima</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .input-container {
+        position: relative;
+        width: 274px;
+        margin-bottom: 20px;
+      }
+
+      input {
+        width: 250px;
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      .valid {
+        border: 2px solid green;
+      }
+
+      .invalid {
+        border: 2px solid red;
+      }
+
+      .icon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+
+        font-size: 18px;
+      }
+
+      .error-msg {
+        color: red;
+        font-size: 14px;
+      }
+
+      .success-msg {
+        color: green;
+        font-size: 16px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="loginForm">
+      <div class="input-container">
+        <label>Username:</label><br />
+        <input type="text" id="username" />
+        <i class="icon" id="userIcon"></i>
+      </div>
+      <div class="input-container">
+        <label>Password:</label><br />
+        <input type="password" id="password" />
+        <i class="icon" id="passIcon"></i>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div id="messages"></div>
+
+    <script>
+      const form = document.getElementById("loginForm");
+      const username = document.getElementById("username");
+      const password = document.getElementById("password");
+      const messages = document.getElementById("messages");
+      const userIcon = document.getElementById("userIcon");
+      const passIcon = document.getElementById("passIcon");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        messages.innerHTML = "";
+        let errors = [];
+
+        if (username.value.trim() === "") {
+          username.classList.add("invalid");
+          username.classList.remove("valid");
+          userIcon.className = "icon fa fa-times-circle";
+          userIcon.style.color = "red";
+          errors.push("please, enter username");
+        } else if (username.value !== "new_user") {
+          username.classList.add("invalid");
+          username.classList.remove("valid");
+          userIcon.className = "icon fa fa-times-circle";
+          userIcon.style.color = "red";
+          errors.push("please, enter valid username");
+        } else {
+          username.classList.add("valid");
+          username.classList.remove("invalid");
+          userIcon.className = "icon fa fa-check-circle";
+          userIcon.style.color = "green";
+        }
+
+        if (password.value.trim() === "") {
+          password.classList.add("invalid");
+          password.classList.remove("valid");
+          passIcon.className = "icon fa fa-times-circle";
+          passIcon.style.color = "red";
+          errors.push("please, enter password");
+        } else if (password.value !== "123456789") {
+          password.classList.add("invalid");
+          password.classList.remove("valid");
+          passIcon.className = "icon fa fa-times-circle";
+          passIcon.style.color = "red";
+          errors.push("please, enter valid password");
+        } else {
+          password.classList.add("valid");
+          password.classList.remove("invalid");
+          passIcon.className = "icon fa fa-check-circle";
+          passIcon.style.color = "green";
+        }
+
+        if (errors.length > 0) {
+          messages.innerHTML = errors
+            .map((err) => `<div class="error-msg">*${err}</div>`)
+            .join("");
+        } else {
+          messages.innerHTML = `<div class="success-msg">Successful login!</div>`;
+        }
+      });
+    </script>
+  </body>
+</html>
